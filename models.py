@@ -1,6 +1,7 @@
 """
 Módulo de Modelos de Datos (models.py)
 Define esquemas de Pydantic y adaptadores para ObjectId de MongoDB.
+Nueva modificacion.
 """
 
 from pydantic import BaseModel, Field, ConfigDict
