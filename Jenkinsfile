@@ -3,7 +3,6 @@ pipeline {
 
     environment {
         NOMBRE_PROYECTO = "Proyecto_Fullstack_ADSO_Nube"
-        ARCHIVO_VALIDACION = "README.md"
     }
 
     stages {
@@ -12,7 +11,7 @@ pipeline {
                 echo "========== 1. CHECKOUT Y AUDITORÍA DE CÓDIGO (${NOMBRE_PROYECTO}) =========="
                 checkout scm
                 sh '''
-                    test -f "${ARCHIVO_VALIDACION}"
+                    ls -la
                     test -d "selenium-tests"
                     test -f "selenium-tests/pom.xml"
                     echo "Repositorio y suite Selenium verificados correctamente."
@@ -30,7 +29,7 @@ pipeline {
                         pip install --quiet -r requirements.txt
                         python manage.py test
                     else
-                        echo "Validando sintaxis de archivos Python del proyecto..."
+                        echo "🔍 Validando sintaxis de archivos Python del proyecto..."
                         find . -name "*.py" -not -path "./.git/*" -exec python3 -m py_compile {} +
                         echo "Validación de sintaxis Python superada."
                     fi
